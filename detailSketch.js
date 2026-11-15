@@ -36,15 +36,12 @@ let maxValues = [];
 let loadError = "";
 
 
-function preload() {
-  data = loadTable("assets/a.csv", "csv", "header");
-}
-
-
-function setup() {
+async function setup() {
   createCanvas(windowWidth, windowHeight);
 
   textAlign(CENTER, CENTER);
+
+  data = await loadTable("assets/a.csv", ",", "header");
 
 
   let requiredColumns = [
