@@ -13,7 +13,7 @@ let labels = ["ORtg", "DRtg", "NRtg", "TS%", "TREB", "AST"];
 let minRatio = 0.2;
 let maxRatio = 0.42;
 
-let legendSpace = 300;
+let legendSpace = 500;
 
 let targetCellSize = 240;
 
@@ -33,14 +33,12 @@ let hovered = false;
 
 let loadError = "";
 
-function preload() {
-  data = loadTable("assets/a.csv", "csv", "header");
-}
-
-function setup() {
+async function setup() {
   createCanvas(windowWidth, windowHeight);
 
   textAlign(CENTER, CENTER);
+
+  data = await loadTable("assets/a.csv", ",", "header");
 
   if (!data || data.getRowCount() === 0) {
     loadError = "CSV file is empty or could not be loaded.";
